@@ -9,6 +9,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/henriquezani/youtrack-cli/internal/kb"
+	"github.com/henriquezani/youtrack-cli/internal/md"
 	"github.com/henriquezani/youtrack-cli/internal/output"
 	"github.com/henriquezani/youtrack-cli/internal/youtrack"
 )
@@ -113,7 +114,7 @@ func renderArtigo(a youtrack.Article, siteURL string) string {
 		fmt.Fprintf(&b, "updated: %s\n", a.Updated.Format(time.RFC3339))
 	}
 	b.WriteString("---\n\n")
-	b.WriteString(kb.Clean(a.Content))
+	b.WriteString(md.Clean(a.Content))
 	b.WriteString("\n")
 
 	return b.String()

@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/henriquezani/youtrack-cli/internal/md"
 	"github.com/henriquezani/youtrack-cli/internal/youtrack"
 )
 
@@ -96,11 +97,11 @@ func (s *Store) Sync(fonte Fonte) (Result, error) {
 }
 
 func (s *Store) caminhoRelativo(a youtrack.Article) string {
-	projeto := Slug(a.Project.ShortName)
+	projeto := md.Slug(a.Project.ShortName)
 	if projeto == "sem-titulo" {
 		projeto = "outros"
 	}
-	return filepath.Join(strings.ToUpper(projeto), a.IDReadable+"-"+Slug(a.Summary)+".md")
+	return filepath.Join(strings.ToUpper(projeto), a.IDReadable+"-"+md.Slug(a.Summary)+".md")
 }
 
 func (s *Store) escreveArtigo(destino string, a youtrack.Article) error {
@@ -122,7 +123,7 @@ func (s *Store) escreveArtigo(destino string, a youtrack.Article) error {
 		fmt.Fprintf(&b, "updated: %s\n", a.Updated.Format(time.RFC3339))
 	}
 	b.WriteString("---\n\n")
-	b.WriteString(Clean(a.Content))
+	b.WriteString(md.Clean(a.Content))
 	b.WriteString("\n")
 
 	return os.WriteFile(completo, []byte(b.String()), 0o644)

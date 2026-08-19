@@ -1,5 +1,5 @@
-// Package kb materializa a base de conhecimento do YouTrack em arquivos locais.
-package kb
+// Package md limpa e normaliza markdown vindo do YouTrack.
+package md
 
 import (
 	"regexp"
