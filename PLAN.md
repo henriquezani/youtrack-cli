@@ -68,6 +68,7 @@ youtrack issue view <ID>                          # campos + descrição + comen
 youtrack kb search <termo>... [-p PROJ] [-n 20]   # busca na Knowledge Base
 youtrack kb view <ID>                             # artigo em markdown (frontmatter + conteúdo)
 youtrack kb sync [--dir DIR]                      # espelha a KB em arquivos locais
+youtrack issue sync [-p PROJ] [-q Q] [--no-images] [--max-size MB]  # espelha minhas issues
 youtrack issue create -p PROJ -s "resumo" [-d "desc"]
 youtrack issue comment <ID> -m "texto"
 ```
@@ -120,6 +121,17 @@ agile boards, OAuth, TUI interativa, completions publicadas.
 - Pendente: sync incremental hoje baixa `content` de tudo (20 s mesmo sem
   mudanças). Otimização: buscar só `id,updated` primeiro e pedir o conteúdo
   apenas dos alterados.
+
+### Fase issues-cache — minhas issues offline ✅ concluída
+- `youtrack.Attachment` + `EachIssue` (paginado) + `Client.Download`
+- `internal/md`: `Clean`/`Slug` extraídos de `kb` para servir aos dois caches
+- `internal/issues`: sync incremental, download de imagens para `assets/<ID>/`,
+  reescrita dos caminhos no markdown, anexos não baixados viram link absoluto,
+  nome de arquivo sanitizado contra path traversal
+- skill `.claude/skills/youtrack-issues/`
+- **Medido: 7 issues, 16 imagens, 2,6 MB, ~21 s**
+- Pendente: anexos de comentários entram na listagem, mas o corpo do comentário
+  só tem os caminhos reescritos se o nome do anexo bater com a referência.
 
 ### Fase 4 — acabamento
 - testes com `httptest.Server` para o client (list/get/create + erros 401/404)

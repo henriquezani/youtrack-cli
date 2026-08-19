@@ -176,3 +176,30 @@ func redact(endpoint string) string {
 func (c *Client) SiteURL() string {
 	return strings.TrimSuffix(c.baseURL, "/api")
 }
+
+// Download baixa um arquivo a partir de um caminho relativo devolvido pela API
+// (ex.: /api/files/8-1?sign=...), preservando a query string de assinatura.
+func (c *Client) Download(ctx context.Context, caminho string) ([]byte, error) {
+	endpoint := strings.TrimSuffix(c.baseURL, "/api") + caminho
+
+	req, err := http.NewRequestWithContext(ctx, "GET", endpoint, nil)
+	if err != nil {
+		return nil, fmt.Errorf("montando requisição de download: %w", err)
+	}
+	req.Header.Set("Authorization", "Bearer "+c.token)
+
+	resp, err := c.http.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("baixando %s: %w", redact(endpoint), err)
+	}
+	defer resp.Body.Close()
+
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, fmt.Errorf("lendo arquivo: %w", err)
+	}
+	if resp.StatusCode < 200 || resp.StatusCode > 299 {
+		return nil, newAPIError(resp.StatusCode, data)
+	}
+	return data, nil
+}

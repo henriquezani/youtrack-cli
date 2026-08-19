@@ -57,7 +57,16 @@ youtrack mine -p PROJ --all                # incluindo as já resolvidas
 youtrack issue list -p PROJ -n 50
 youtrack issue list -q "assignee: me #Unresolved Priority: Critical"
 youtrack issue view PROJ-123               # campos, descrição e comentários
+youtrack issue sync                        # espelha suas issues em arquivos locais
 ```
+
+O `issue sync` grava as issues atribuídas a você (`assignee: me`) em
+`~/.local/share/youtrack-cli/issues/<PROJETO>/<ID>-<slug>.md` — frontmatter com
+estado, tipo, prioridade e responsável, mais descrição e comentários. **As
+imagens anexadas são baixadas** para `assets/<ID>/` e os caminhos no markdown
+são reescritos para apontar para elas; vídeos e arquivos acima de `--max-size`
+(10 MB por padrão) ficam apenas como link. Use `--no-images` para pular os
+downloads.
 
 O `-q` aceita a mesma sintaxe de busca da interface web do YouTrack.
 
@@ -102,13 +111,20 @@ code 1.
 
 ## Uso com Claude Code
 
-O repositório traz a skill `.claude/skills/youtrack-kb/`, que ensina o agente a
-consultar a documentação interna: grep no cache local → `INDEX.md` para navegar
-a hierarquia → busca na API como fallback. Para habilitar em qualquer projeto:
+O repositório traz duas skills em `.claude/skills/`:
+
+- **`youtrack-kb`** — consulta a documentação interna: grep no cache local →
+  `INDEX.md` para navegar a hierarquia → busca na API como fallback.
+- **`youtrack-issues`** — consulta as suas issues: `INDEX.md`, grep, leitura do
+  arquivo e **das imagens anexadas**, que ficam em disco e podem ser abertas
+  quando os requisitos dependem de uma tela.
+
+Para habilitar em qualquer projeto:
 
 ```bash
-ln -s "$PWD/.claude/skills/youtrack-kb" ~/.claude/skills/youtrack-kb
-youtrack kb sync
+ln -s "$PWD/.claude/skills/youtrack-kb"     ~/.claude/skills/youtrack-kb
+ln -s "$PWD/.claude/skills/youtrack-issues" ~/.claude/skills/youtrack-issues
+youtrack kb sync && youtrack issue sync
 ```
 
 Combinada com o `--json`, ela permite perguntar coisas como "o que é o módulo X?"
@@ -135,6 +151,8 @@ Estrutura:
 | `internal/cli` | comandos cobra e formatação de saída |
 | `internal/youtrack` | cliente HTTP da REST API |
 | `internal/kb` | espelho local da base de conhecimento |
+| `internal/issues` | espelho local das suas issues, com anexos |
+| `internal/md` | limpeza de markdown e geração de slug |
 | `internal/config` | credenciais e precedência |
 | `internal/output` | tabela, JSON e truncamento |
 
