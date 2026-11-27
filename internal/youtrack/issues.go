@@ -95,15 +95,26 @@ func (c *Client) Issues(ctx context.Context, query string, top int) ([]Issue, er
 
 // Issue busca uma issue pelo identificador legível (ex.: BE-42).
 func (c *Client) Issue(ctx context.Context, id string) (Issue, error) {
-	id = strings.TrimSpace(id)
-	if id == "" {
-		return Issue{}, errors.New("informe o identificador da issue (ex.: BE-42)")
+	id, err := requireIssueID(id)
+	if err != nil {
+		return Issue{}, err
 	}
 
 	var issue Issue
 	values := url.Values{"fields": {issueDetailFields}}
-	err := c.do(ctx, "GET", "/issues/"+url.PathEscape(id), values, nil, &issue)
+	err = c.do(ctx, "GET", "/issues/"+url.PathEscape(id), values, nil, &issue)
 	return issue, err
+}
+
+// requireIssueID limpa o identificador legível e recusa o vazio antes de chamar a API.
+//
+//	id, err := requireIssueID(" BE-42 ") // "BE-42", nil
+func requireIssueID(id string) (string, error) {
+	id = strings.TrimSpace(id)
+	if id == "" {
+		return "", errors.New("informe o identificador da issue (ex.: BE-42)")
+	}
+	return id, nil
 }
 
 // EachIssue percorre todas as issues da query com os campos do sync local,

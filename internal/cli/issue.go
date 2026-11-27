@@ -18,7 +18,7 @@ func newIssueCmd(o *options) *cobra.Command {
 		Use:   "issue",
 		Short: "Consulta issues",
 	}
-	cmd.AddCommand(newIssueListCmd(o), newIssueViewCmd(o), newMineCmd(o), newIssueSyncCmd(o))
+	cmd.AddCommand(newIssueListCmd(o), newIssueViewCmd(o), newMineCmd(o), newIssueSyncCmd(o), newIssueAttachmentsCmd(o))
 	return cmd
 }
 

@@ -69,6 +69,7 @@ youtrack kb search <termo>... [-p PROJ] [-n 20]   # busca na Knowledge Base
 youtrack kb view <ID>                             # artigo em markdown (frontmatter + conteúdo)
 youtrack kb sync [--dir DIR]                      # espelha a KB em arquivos locais
 youtrack issue sync [-p PROJ] [-q Q] [--no-images] [--max-size MB]  # espelha minhas issues
+youtrack issue attachments <ID> [--dir D] [--name TRECHO] [--json]   # lista e baixa anexos (issue + comentários)
 youtrack issue create -p PROJ -s "resumo" [-d "desc"]
 youtrack issue comment <ID> -m "texto"
 ```
