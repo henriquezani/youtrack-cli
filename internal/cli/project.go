@@ -14,7 +14,7 @@ func newProjectCmd(o *options) *cobra.Command {
 		Use:   "project",
 		Short: "Consulta projetos",
 	}
-	cmd.AddCommand(newProjectListCmd(o))
+	cmd.AddCommand(newProjectListCmd(o), newProjectFieldsCmd(o))
 	return cmd
 }
 

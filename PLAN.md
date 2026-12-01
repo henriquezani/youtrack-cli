@@ -104,9 +104,14 @@ agile boards, OAuth, TUI interativa, completions publicadas.
 - `internal/output`: tabela via `text/tabwriter` e `--json` cru
 - **Marco: consigo buscar e ler issues reais**
 
-### Fase 3 — escrita ⏸️ adiada (decisão: só leitura por enquanto)
-- `project resolve` (shortName → id interno, com cache em memória)
-- `issues.Create()` + `issue create`
+### Fase 3 — escrita 🚧 em andamento
+- ✅ `ProjectByShortName` (shortName → id interno)
+- ✅ `ProjectFields` + `BuildFieldValue`: tipo do campo no projeto → `$type` e
+  formato do valor na issue (enum/estado/owned/versão/build por `name`, usuário por
+  `login`, período por `presentation`, simples como texto; single e multi)
+- ✅ `CreateIssue` + `issue create` — padrões WTF / Type Análise / Assignee me,
+  `-f Campo=valor`, `--description-file`, `--dry-run`
+- ✅ `project fields <CHAVE>` — obrigatório, padrão e valores aceitos de cada campo
 - `issues.Comment()` + `issue comment`
 - **Marco: crio issue e comento pelo terminal**
 

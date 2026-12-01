@@ -1,0 +1,13 @@
+[
+  {"field":{"name":"Type","fieldType":{"isMultiValue":false,"$type":"FieldType"},"$type":"CustomField"},
+   "bundle":{"values":[{"name":"Análise","$type":"EnumBundleElement"},{"name":"Bug","$type":"EnumBundleElement"},{"name":"Ajuda","$type":"EnumBundleElement"}],"$type":"EnumBundle"},
+   "$type":"EnumProjectCustomField"},
+  {"field":{"name":"State","fieldType":{"isMultiValue":false,"$type":"FieldType"},"$type":"CustomField"},
+   "bundle":{"values":[{"name":"To Do","$type":"StateBundleElement"},{"name":"Done","$type":"StateBundleElement"}],"$type":"StateBundle"},
+   "$type":"StateProjectCustomField"},
+  {"field":{"name":"Assignee","fieldType":{"isMultiValue":false,"$type":"FieldType"},"$type":"CustomField"},
+   "bundle":{"values":[],"$type":"UserBundle"},
+   "$type":"UserProjectCustomField"},
+  {"field":{"name":"Estimation","fieldType":{"isMultiValue":false,"$type":"FieldType"},"$type":"CustomField"},
+   "$type":"PeriodProjectCustomField"}
+]

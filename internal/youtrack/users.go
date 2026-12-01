@@ -12,6 +12,7 @@ type User struct {
 	Login    string `json:"login"`
 	FullName string `json:"fullName"`
 	Email    string `json:"email"`
+	Banned   bool   `json:"banned,omitempty"`
 }
 
 // Me devolve o usuário dono do token — usado para validar as credenciais.

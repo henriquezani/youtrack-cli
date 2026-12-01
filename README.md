@@ -4,8 +4,8 @@ CLI em Go para a plataforma [YouTrack](https://www.jetbrains.com/youtrack/):
 consulta issues e a base de conhecimento (Knowledge Base) direto do terminal,
 com saída pensada tanto para humanos quanto para scripts e agentes de IA.
 
-> **Estado atual: somente leitura.** Nenhum comando altera dados no YouTrack.
-> Criação de issues, comentários e artigos está planejada (veja `PLAN.md`).
+> **Estado atual:** leitura, mais a criação de issues (`issue create`).
+> Comentários e artigos ainda não são escritos pelo CLI (veja `PLAN.md`).
 
 ## Instalação
 
